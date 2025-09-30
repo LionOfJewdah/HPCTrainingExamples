@@ -1,0 +1,16 @@
+6c6
+< constexpr size_t fully_allocate_lds = 64ul * 1024ul / sizeof(double);
+---
+> constexpr size_t partially_allocate_lds = 64ul * 1024ul / sizeof(double) / 32;
+10,11c10,11
+<   __shared__ double tmp[fully_allocate_lds];
+<   for (int i = threadIdx.x; i < fully_allocate_lds; i += blockDim.x)
+---
+>   __shared__ double tmp[partially_allocate_lds];
+>   for (int i = threadIdx.x; i < partially_allocate_lds; i += blockDim.x)
+19c19
+<       temp += A[i * n + j] * (j < fully_allocate_lds ? tmp[j] : x[j]);
+---
+>       temp += A[i * n + j] * (j < partially_allocate_lds ? tmp[j] : x[j]);
+76a77
+> 

@@ -1,0 +1,17 @@
+17c17
+<       temp += A[i * m + j] * x[j];
+---
+>       temp += A[j * n + i] * x[j];
+21,30c21
+< 
+<   res += __shfl_down(res, 32);
+<   res += __shfl_down(res, 16);
+<   res += __shfl_down(res, 8);
+<   res += __shfl_down(res, 4);
+<   res += __shfl_down(res, 2);
+<   res += __shfl_down(res, 1);
+< 
+<   if (threadIdx.x == 0)
+<     unsafeAtomicAdd(&result[0], res);
+---
+>   unsafeAtomicAdd(&result[0], res);

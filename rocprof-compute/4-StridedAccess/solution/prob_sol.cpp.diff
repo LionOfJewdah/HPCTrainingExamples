@@ -1,0 +1,4 @@
+15c15
+<       temp += A[i * m + j] * x[j];
+---
+>       temp += A[j * n + i] * x[j];

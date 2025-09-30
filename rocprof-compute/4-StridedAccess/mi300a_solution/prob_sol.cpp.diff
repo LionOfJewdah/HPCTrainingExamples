@@ -1,0 +1,37 @@
+7c7,9
+<                                            int n, int m, double *result) {
+---
+>                                            unsigned long long n,
+>                                            unsigned long long m,
+>                                            double *result) {
+10c12
+<   for (int i = blockDim.x * blockIdx.x + threadIdx.x; i < n;
+---
+>   for (unsigned long long i = blockDim.x * blockIdx.x + threadIdx.x; i < n;
+14,15c16,17
+<     for (int j = 0; j < m; j++) {
+<       temp += A[i * m + j] * x[j];
+---
+>     for (unsigned long long j = 0; j < m; j++) {
+>       temp += A[j * n + i] * x[j];
+25,26c27,31
+<   int n = 2 << 14;
+<   int m = 2 << 14;
+---
+>   unsigned long long exponent = 14;
+>   if (argc > 1)
+>     exponent = atoi(argv[1]);
+>   unsigned long long n = 2 << exponent;
+>   unsigned long long m = 2 << exponent;
+38c43
+<   for (int i = 0; i < n; i++) {
+---
+>   for (unsigned long long i = 0; i < n; i++) {
+41c46
+<   for (int i = 0; i < m; i++) {
+---
+>   for (unsigned long long i = 0; i < m; i++) {
+44c49
+<   for (int i = 0; i < n * m; i++) {
+---
+>   for (unsigned long long i = 0; i < n * m; i++) {

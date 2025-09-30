@@ -1,0 +1,28 @@
+8c8,10
+<   double res = 0.0;
+---
+>   __shared__ double res;
+>   if (threadIdx.x == 0)
+>     res = 0;
+10,11c12
+<   for (int i = blockDim.x * blockIdx.x + threadIdx.x; i < n;
+<        i += gridDim.x * blockDim.x) {
+---
+>   for (int i = blockIdx.x; i < n; i += gridDim.x) {
+14,15c15,16
+<     for (int j = 0; j < m; j++) {
+<       temp += A[j * n + i] * x[j];
+---
+>     for (int j = threadIdx.x; j < m; j += blockDim.x) {
+>       temp += A[i * m + j] * x[j];
+17c18,20
+<     res += y[i] * temp;
+---
+>     unsafeAtomicAdd(&res, temp);
+>     if (threadIdx.x == 0)
+>       res *= y[i];
+19c22,23
+<   unsafeAtomicAdd(&result[0], res);
+---
+>   if (threadIdx.x == 0)
+>     unsafeAtomicAdd(&result[0], res);
